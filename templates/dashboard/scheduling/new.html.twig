@@ -1,0 +1,130 @@
+{% extends 'dashboard/base.html.twig' %}
+
+{% block title %}Create New Appointment{% endblock %}
+
+{% block dashboard_content %}  
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">Create New Appointment</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ path('app_dashboard') }}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('app_scheduling_index') }}">Scheduling</a></li>
+                <li class="breadcrumb-item active">New Appointment</li>
+            </ol>
+        </nav>
+    </div>
+    <a href="{{ path('app_scheduling_index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to List
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Appointment Details</h5>
+            </div>
+            <div class="card-body">
+                {{ form_start(form) }}
+                <div class="row">
+                    <!-- Customer Selection -->
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.customer) }}
+                        {{ form_widget(form.customer, {'attr': {'class': 'form-select'}}) }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.pet) }}
+                        {{ form_widget(form.pet, {'attr': {'class': 'form-select'}}) }}
+                        <div class="form-text">Select customer first to see their pets</div>
+                    </div>
+                </div>
+
+                <!-- Service Selection -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.service) }}
+                        {{ form_widget(form.service, {'attr': {'class': 'form-select'}}) }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.assignedStaff) }}
+                        {{ form_widget(form.assignedStaff, {'attr': {'class': 'form-select'}}) }}
+                    </div>
+                </div>
+
+                <!-- Date & Time -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.startAt) }}
+                        <div class="input-group">
+                            {{ form_widget(form.startAt.date, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_widget(form.startAt.time, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.endAt) }}
+                        <div class="input-group">
+                            {{ form_widget(form.endAt.date, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_widget(form.endAt.time, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price & Status -->
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        {{ form_label(form.amount) }}
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            {{ form_widget(form.amount, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        {{ form_label(form.discount) }}
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            {{ form_widget(form.discount, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        {{ form_label(form.status) }}
+                        {{ form_widget(form.status, {'attr': {'class': 'form-select'}}) }}
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="mb-3">
+                    {{ form_label(form.notes) }}
+                    {{ form_widget(form.notes, {'attr': {'class': 'form-control', 'rows': 3}}) }}
+                    <div class="form-text">Any special instructions from the customer</div>
+                </div>
+
+                <!-- Payment Information -->
+                <div class="row">
+                    <div class="col-12">
+                        <h6 class="border-bottom pb-2 mb-3">Payment Information</h6>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="form-check form-switch">
+                            {{ form_widget(form.isPaid, {'attr': {'class': 'form-check-input'}}) }}
+                            {{ form_label(form.isPaid, null, {'label_attr': {'class': 'form-check-label'}}) }}
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.paymentMethod) }}
+                        {{ form_widget(form.paymentMethod, {'attr': {'class': 'form-select'}}) }}
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save me-1"></i> Create Appointment
+                    </button>
+                </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
